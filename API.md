@@ -3,7 +3,7 @@
 기능 | HTTP 메서드 | 엔드포인트 | 설명
 -- | -- | -- | --
 회원가입 | POST | /users/signup | 새로운 사용자 계정 생성.
-로그인 | POST | /auth/login | 사용자 로그인 처리 및 JWT 발급.
+로그인 | POST | /users/login | 사용자 로그인 처리 및 JWT 발급.
 비밀번호 변경 | PATCH | /users/password | 사용자의 비밀번호 변경.
 이메일 인증 코드 발송 | POST | /users/email/send-code | 이메일로 인증 코드 전송.
 이메일 인증 코드 검증 | POST | /users/email/verify-code | 이메일 인증 코드 확인.
@@ -16,7 +16,7 @@
 기능 | HTTP 메서드 | 엔드포인트 | 설명
 -- | -- | -- | --
 팔로우 요청 | POST | /follow/{userId} | 특정 유저를 팔로우 요청.
-팔로우 취소 | DELETE | /follow/{userId} | 팔로우 취소.
+팔로우 취소 | POST | /unfollow/{userId} | 팔로우 취소.
 팔로워 목록 조회 | GET | /users/{userId}/followers | 특정 유저의 팔로워 목록 조회.
 팔로잉 목록 조회 | GET | /users/{userId}/followings | 특정 유저의 팔로잉 목록 조회.
 
