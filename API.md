@@ -10,15 +10,18 @@
 프로필 정보 조회 | GET | /users/{userId} | 특정 사용자의 프로필 정보 조회.
 프로필 정보 수정 | PATCH | /users/{userId} | 사용자의 프로필 정보 수정.
 프로필 사진 업로드 | POST | /users/{userId}/profile-image | 사용자 프로필 사진 업로드.
+계정 삭제 | DELETE | /users/{userId} | 계정 삭제
 
 ### 2. 팔로우/팔로워 관리
 
 기능 | HTTP 메서드 | 엔드포인트 | 설명
 -- | -- | -- | --
-팔로우 요청 | POST | /follow/{userId} | 특정 유저를 팔로우 요청.
-팔로우 취소 | POST | /unfollow/{userId} | 팔로우 취소.
+팔로잉 요청 | POST | /users/{userId}/follow | 특정 유저를 팔로우 요청.
+팔로잉 취소 | POST | /users/{userId}/unfollow | 팔로우 취소.
 팔로워 목록 조회 | GET | /users/{userId}/followers | 특정 유저의 팔로워 목록 조회.
 팔로잉 목록 조회 | GET | /users/{userId}/followings | 특정 유저의 팔로잉 목록 조회.
+팔로우 요청 승인 | POST | /follows/{follwId}/accept | 특정 팔로우 요청 승인.
+팔로우 요청 거부 | POST | /follows/{follwId}/reject | 특정 팔로우 요청 거부.
 
 ### 3. 게시물 관리
 
@@ -46,8 +49,10 @@
 -- | -- | -- | --
 게시물 좋아요 | POST | /posts/{postId}/like | 특정 게시물에 좋아요 추가.
 게시물 좋아요 취소 | POST | /posts/{postId}/unlike | 특정 게시물의 좋아요 취소.
+게시물 좋아요 유저 목록 조회 | GET | /posts/{postId}/likes | 특정 댓글의 좋아요 유저 목록
 댓글 좋아요 | POST | /comments/{commentId}/like | 특정 댓글에 좋아요 추가.
 댓글 좋아요 취소 | POST | /comments/{commentId}/unlike | 특정 댓글의 좋아요 취소.
+댓글 좋아요 유저 목록 조회 | GET | /comments/{commentId}/likes | 특정 댓글의 좋아요 유저 목록
 
 ### 6. DM(Direct Message)
 
